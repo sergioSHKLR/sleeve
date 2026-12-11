@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -168,21 +169,175 @@
           <div>
             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
               <span>Pattern Opacity</span>
-              <span id="val-opacity" class="font-mono text-slate-300">75%</span>
+              <span id="val-opacity" class="font-mono text-slate-300">95%</span>
             </div>
-            <input type="range" id="ctrl-opacity" min="0.1" max="1.0" step="0.05" value="0.75" class="w-full accent-amber-400 cursor-pointer" />
+            <input type="range" id="ctrl-opacity" min="0.1" max="1.0" step="0.05" value="0.95" class="w-full accent-amber-400 cursor-pointer" />
           </div>
 
           <!-- Forearm Hero Message -->
-          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2 pt-0.5">
-            <div class="sm:col-span-2">
+          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-2 pt-0.5">
+            <div class="sm:col-span-6">
               <label class="block text-[11px] text-slate-400 mb-1">Outer-Forearm Hero Message (Use | for new line)</label>
               <input type="text" id="ctrl-text" value="SHALL NOT BE | INFRINGED" placeholder="Enter stacked message..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold tracking-wide focus:outline-none focus:border-amber-400" />
             </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Text Orientation</label>
-              <select id="ctrl-orient" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100 focus:outline-none focus:border-amber-400">
-                <option value="vertical-down">Vertical (Bicep → Wrist)</option>
+            <div class="sm:col-span-6">
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] text-slate-400">Badge Rotation (0° Portrait Default)</label>
+                <button type="button" id="btn-rotate-90" title="Rotate badge +90° around center" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 text-[10px] font-mono font-semibold transition">
+                  +90°
+                </button>
+              </div>
+              <div id="badge-rotation-group" role="group" aria-label="Badge rotation" class="grid grid-cols-3 rounded-lg bg-slate-800 border border-slate-700 p-0.5 gap-0.5">
+                <button type="button" data-angle="0" class="rot-btn py-1 rounded-md text-[11px] font-mono font-semibold bg-amber-500 text-slate-950 transition">0° Portrait</button>
+                <button type="button" data-angle="90" class="rot-btn py-1 rounded-md text-[11px] font-mono font-medium text-slate-300 hover:bg-slate-700 transition">90° CW</button>
+                <button type="button" data-angle="-90" class="rot-btn py-1 rounded-md text-[11px] font-mono font-medium text-slate-300 hover:bg-slate-700 transition">-90° CCW</button>
+              </div>
+              <input type="hidden" id="ctrl-orient" value="0" />
+            </div>
+          </div>
+
+          <!-- Paste Custom Vector Path -->
+          <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
+            <button id="btn-apply-builder" class="flex-1 py-1.5 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold transition">
+              Apply to SVG Code
+            </button>
+            <button id="btn-import-svg" class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">
+              Load .SVG File
+            </button>
+            <input type="file" id="file-input" accept=".svg,image/svg+xml" class="hidden" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Optimization & Formatting Toolbar (SVGViewer style) -->
+      <div class="bg-slate-900 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button id="btn-prettify" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Prettify
+          </button>
+          <button id="btn-optimize" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Optimize SVG</span>
+          </button>
+          <button id="btn-strip-guides-code" title="Permanently remove #guides layer from code" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Strip Guides
+          </button>
+        </div>
+
+        <!-- Byte Size & Savings Badge -->
+        <div class="flex items-center gap-2 text-[11px] font-mono">
+          <span id="byte-counter" class="text-slate-400">0.00 KB</span>
+          <span id="savings-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"></span>
+        </div>
+      </div>
+
+      <!-- Syntax / Parse Status Banner -->
+      <div id="error-banner" class="hidden bg-rose-950/90 border-b border-rose-700 px-3 py-1.5 text-xs text-rose-200 font-mono shrink-0"></div>
+
+      <!-- Monospace SVG Code Editor -->
+      <div class="relative flex-1 overflow-hidden">
+        <textarea id="svg-editor" spellcheck="false" class="w-full h-full bg-slate-950 text-slate-200 font-mono text-xs leading-relaxed p-4 resize-none focus:outline-none selection:bg-sky-500/30" placeholder="Paste or edit your SVG markup here..."></textarea>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: INTERACTIVE LIVE PREVIEW & GUIDE OVERLAYS -->
+    <section id="pane-preview" class="hidden lg:flex flex-1 flex-col bg-slate-900 h-full overflow-hidden relative">
+
+      <!-- Guide Toggles & Viewport Controls Bar -->
+      <div class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 z-10">
+        <!-- Non-Printing Guide Toggles -->
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="text-slate-400 font-semibold mr-1">Guides:</span>
+          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-800 border border-slate-700 cursor-pointer hover:border-rose-500/50">
+            <input type="checkbox" id="toggle-bleed" checked class="accent-rose-500 rounded" />
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span>Bleed</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-800 border border-slate-700 cursor-pointer hover:border-cyan-400/50">
+            <input type="checkbox" id="toggle-cut" checked class="accent-cyan-400 rounded" />
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span>Cut Trapezoid</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-800 border border-slate-700 cursor-pointer hover:border-emerald-400/50">
+            <input type="checkbox" id="toggle-seam" checked class="accent-emerald-400 rounded" />
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>2cm Seam</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-800 border border-slate-700 cursor-pointer hover:border-amber-400/50">
+            <input type="checkbox" id="toggle-hero" checked class="accent-amber-400 rounded" />
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Hero Zone</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-slate-800 border border-slate-700 cursor-pointer">
+            <input type="checkbox" id="toggle-clip-preview" class="accent-purple-400 rounded" />
+            <span>Clip to Cut</span>
+          </label>
+        </div>
+
+        <!-- Zoom & Background Switcher -->
+        <div class="flex items-center gap-1.5 text-xs">
+          <button id="btn-bg-toggle" title="Toggle Dark/Light Checkerboard" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px]">
+            Backdrop
+          </button>
+          <div class="flex items-center bg-slate-800 border border-slate-700 rounded-md overflow-hidden">
+            <button id="btn-zoom-out" class="px-2 py-1 hover:bg-slate-700 text-slate-200 font-mono">−</button>
+            <span id="zoom-readout" class="px-2 py-1 text-[11px] font-mono text-slate-300 min-w-[50px] text-center">Fit</span>
+            <button id="btn-zoom-in" class="px-2 py-1 hover:bg-slate-700 text-slate-200 font-mono">+</button>
+            <button id="btn-zoom-fit" class="px-2 py-1 hover:bg-slate-700 text-amber-400 text-[11px] border-l border-slate-700">Fit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Pan & Zoom Canvas Viewport -->
+      <div id="preview-viewport" class="flex-1 bg-checkerboard overflow-hidden relative flex items-center justify-center cursor-grab active:cursor-grabbing select-none p-6">
+        <div id="pan-zoom-wrapper" class="origin-center transition-transform duration-75 ease-out flex items-center justify-center" style="width: 340px; height: 536px;">
+          <div id="svg-stage" class="w-full h-full"></div>
+        </div>
+
+        <!-- Floating Dimension Legend -->
+        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 flex flex-wrap items-center gap-3 shadow-lg">
+            <span><strong class="text-cyan-400">Bicep:</strong> 29.0 cm</span>
+            <span><strong class="text-cyan-400">Wrist:</strong> 20.3 cm</span>
+            <span><strong class="text-cyan-400">Length:</strong> 49.5 cm</span>
+            <span class="hidden sm:inline"><strong class="text-amber-400">Hero Safe:</strong> 9.0 × 34.0 cm</span>
+          </div>
+          <div class="bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 shadow-lg hidden sm:block">
+            Scroll to zoom · Drag to pan
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <script>
+    /**
+     * SVG Sleeve Canvas Studio
+     * Master Dimensions: 330mm x 520mm (viewBox="0 0 3300 5200", 1 unit = 0.1mm)
+     * 300 DPI Export Resolution: 3900px x 6150px
+     */
+    const editorEl = document.getElementById('svg-editor');
+    const stageEl = document.getElementById('svg-stage');
+    const errorBanner = document.getElementById('error-banner');
+    const byteCounter = document.getElementById('byte-counter');
+    const savingsBadge = document.getElementById('savings-badge');
+    const viewportEl = document.getElementById('preview-viewport');
+    const wrapperEl = document.getElementById('pan-zoom-wrapper');
+    const zoomReadout = document.getElementById('zoom-readout');
+
+    // Viewport pan & zoom state
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    lecal-down">Vertical (Bicep → Wrist)</option>
                 <option value="vertical-up">Vertical (Wrist → Bicep)</option>
                 <option value="stacked-horiz">Stacked Horizontal</option>
               </select>
