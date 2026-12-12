@@ -188,7 +188,74 @@
             <input type="range" id="ctrl-opacity" min="0.1" max="1.0" step="0.05" value="0.95" class="w-full accent-amber-400 cursor-pointer" />
           </div>
 
-          <!-- Forearm Hero Message -->
+          <!-- Custom SVG Uploads (up to 3) -->
+          <div class="sm:col-span-2 pt-1 border-t border-slate-800/50">
+            <label class="block text-[11px] text-slate-400 mb-1.5">Custom Pattern SVGs (up to 3) — Occurrence % = canvas fill density</label>
+            <div id="custom-svg-slots" class="space-y-2">
+              <div class="flex items-center gap-2 text-xs">
+                <input type="file" id="svg-upload-1" accept=".svg,image/svg+xml" class="hidden" />
+                <button type="button" data-slot="1" class="svg-upload-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px]">Upload SVG 1</button>
+                <span id="svg-name-1" class="text-[10px] text-slate-500 flex-1 truncate">None</span>
+                <input type="range" id="svg-occ-1" min="0" max="100" value="30" class="w-20 accent-amber-400" />
+                <span id="svg-occ-val-1" class="font-mono text-[10px] w-8 text-right">30%</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <input type="file" id="svg-upload-2" accept=".svg,image/svg+xml" class="hidden" />
+                <button type="button" data-slot="2" class="svg-upload-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px]">Upload SVG 2</button>
+                <span id="svg-name-2" class="text-[10px] text-slate-500 flex-1 truncate">None</span>
+                <input type="range" id="svg-occ-2" min="0" max="100" value="0" class="w-20 accent-amber-400" />
+                <span id="svg-occ-val-2" class="font-mono text-[10px] w-8 text-right">0%</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <input type="file" id="svg-upload-3" accept=".svg,image/svg+xml" class="hidden" />
+                <button type="button" data-slot="3" class="svg-upload-btn px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px]">Upload SVG 3</button>
+                <span id="svg-name-3" class="text-[10px] text-slate-500 flex-1 truncate">None</span>
+                <input type="range" id="svg-occ-3" min="0" max="100" value="0" class="w-20 accent-amber-400" />
+                <span id="svg-occ-val-3" class="font-mono text-[10px] w-8 text-right">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded Text Controls -->
+          <div class="sm:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 border-t border-slate-800/50">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Font Family</label>
+              <select id="ctrl-font-family" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-100 text-[11px]">
+                <option value="Inter, Arial, sans-serif">Inter</option>
+                <option value="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif">Impact</option>
+                <option value="'Arial Black', Gadget, sans-serif">Arial Black</option>
+                <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                <option value="'Courier New', Courier, monospace">Courier New</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, Geneva, sans-serif">Verdana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Font Size</label>
+              <input type="range" id="ctrl-font-size" min="40" max="200" value="112" class="w-full accent-amber-400" />
+              <span id="val-font-size" class="font-mono text-[10px]">112</span>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Alignment</label>
+              <select id="ctrl-text-align" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-100 text-[11px]">
+                <option value="middle">Center</option>
+                <option value="start">Left</option>
+                <option value="end">Right</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Text Color</label>
+              <input type="color" id="ctrl-text-color" value="#ffffff" class="w-full h-8 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer p-0.5" />
+            </div>
+            <div class="flex items-center gap-3 col-span-2">
+              <label class="flex items-center gap-1 text-[11px] text-slate-300">
+                <input type="checkbox" id="ctrl-font-bold" checked class="accent-amber-400" /> Bold
+              </label>
+              <label class="flex items-center gap-1 text-[11px] text-slate-300">
+                <input type="checkbox" id="ctrl-font-italic" class="accent-amber-400" /> Italic
+              </label>
+            </div>
+          </div>
           <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-2 pt-0.5">
             <div class="sm:col-span-6">
               <label class="block text-[11px] text-slate-400 mb-1">Outer-Forearm Hero Message (Use | for new line)</label>
@@ -597,7 +664,14 @@
       tileScale = 1.0,
       patOpacity = 0.95,
       heroText = 'SHALL NOT BE | INFRINGED',
-      orientation = '0'
+      orientation = '0',
+      fontFamily = 'Inter, Arial, sans-serif',
+      fontSize = 112,
+      textAlign = 'middle',
+      textColor = '#ffffff',
+      fontBold = true,
+      fontItalic = false,
+      customPatterns = []
     } = {}) {
       const tileSize = Math.round(360 * tileScale);
       let patternContent = '';
@@ -767,11 +841,12 @@
       // for both 0° portrait default and 90° / -90° rotations.
       const boxW = 900;
       const boxH = 3400;
-      const fontSize = safeLines.length > 2 ? 96 : 112;
       const lineSpacing = safeLines.length > 2 ? 128 : 150;
+      const fontWeight = fontBold ? '800' : '400';
+      const fontStyle = fontItalic ? 'italic' : 'normal';
       const textNodes = safeLines.map((line, idx) => {
         const offsetY = (idx - (safeLines.length - 1) / 2) * lineSpacing + 36;
-        return `<text x="0" y="${offsetY}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="${fontSize}" letter-spacing="6" fill="#ffffff">${escapeXml(line)}</text>`;
+        return `<text x="0" y="${offsetY}" text-anchor="${textAlign}" font-family="${fontFamily}" font-weight="${fontWeight}" font-style="${fontStyle}" font-size="${fontSize}" letter-spacing="6" fill="${textColor}">${escapeXml(line)}</text>`;
       }).join('\n      ');
 
       const heroBlock = `
@@ -782,14 +857,32 @@
       ${textNodes}
     </g>`;
 
+      // Custom SVG patterns
+      let customDefs = '';
+      let customPatternContent = '';
+      customPatterns.forEach((pat, idx) => {
+        if (!pat || !pat.content) return;
+        const id = `custom-svg-${idx}`;
+        // Extract inner content roughly (assume full SVG)
+        const inner = pat.content.replace(/<\/?svg[^>]*>/gi, '');
+        customDefs += `<g id="${id}">${inner}</g>`;
+        const density = pat.occ / 100;
+        const count = Math.max(1, Math.round(density * 8)); // up to ~8 instances
+        for (let i = 0; i < count; i++) {
+          const tx = (i % 3) * 120 + 40;
+          const ty = Math.floor(i / 3) * 120 + 40;
+          customPatternContent += `<use href="#${id}" transform="translate(${tx},${ty}) scale(${0.4 + density * 0.6})" opacity="${patOpacity}" />`;
+        }
+      });
+
       const cartridgeDef = motif === 'cartridges' ? buildColorCartridgeDef() : '';
       const extraMotifDef = buildMotifDefs(motif, bgColor, patColor, accentColor);
-      const patternDef = motif === 'solid'
+      const patternDef = motif === 'solid' && !customPatternContent
         ? ''
         : `
     <pattern id="sleeve-pattern" width="${tileSize}" height="${tileSize}" patternUnits="userSpaceOnUse">
       <rect width="${tileSize}" height="${tileSize}" fill="${bgColor}" />
-      <g transform="scale(${tileScale.toFixed(2)})">${patternContent}
+      <g transform="scale(${tileScale.toFixed(2)})">${patternContent}${customPatternContent}
       </g>
     </pattern>`;
 
@@ -800,7 +893,7 @@
     <!-- Cut-and-Sew Trapezoid Clip Path -->
     <clipPath id="sleeve-cut-clip">
       <polygon points="200,125 3100,125 2665,5075 635,5075" />
-    </clipPath>${cartridgeDef}${extraMotifDef}${patternDef}
+    </clipPath>${cartridgeDef}${extraMotifDef}${customDefs}${patternDef}
   </defs>
 
   <!-- LAYER 1: PRINTABLE ARTWORK (Full 33.0 x 52.0 cm Bleed) -->
@@ -1101,8 +1194,43 @@
       renderPreview();
     });
 
-    // Quick Builder Controls
+    // Custom SVG storage
+    const customSVGs = [null, null, null]; // {name, content} or null
+
+    function setupCustomSVGUploads() {
+      document.querySelectorAll('.svg-upload-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slot = parseInt(btn.dataset.slot, 10);
+          document.getElementById(`svg-upload-${slot}`).click();
+        });
+      });
+
+      [1,2,3].forEach(slot => {
+        document.getElementById(`svg-upload-${slot}`).addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            customSVGs[slot-1] = { name: file.name, content: ev.target.result };
+            document.getElementById(`svg-name-${slot}`).textContent = file.name;
+            showToast(`Loaded ${file.name} into slot ${slot}`);
+            applyBuilderToEditor();
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById(`svg-occ-${slot}`).addEventListener('input', e => {
+          document.getElementById(`svg-occ-val-${slot}`).textContent = e.target.value + '%';
+          applyBuilderToEditor();
+        });
+      });
+    }
     function applyBuilderToEditor() {
+      const customPatterns = customSVGs.map((svg, i) => svg ? {
+        content: svg.content,
+        occ: parseInt(document.getElementById(`svg-occ-${i+1}`).value, 10)
+      } : null).filter(Boolean);
+
       const svg = buildMasterSVG({
         motif: document.getElementById('ctrl-motif').value,
         bgColor: document.getElementById('ctrl-bg-color').value,
@@ -1111,7 +1239,14 @@
         tileScale: parseFloat(document.getElementById('ctrl-scale').value),
         patOpacity: parseFloat(document.getElementById('ctrl-opacity').value),
         heroText: document.getElementById('ctrl-text').value,
-        orientation: document.getElementById('ctrl-orient').value
+        orientation: document.getElementById('ctrl-orient').value,
+        fontFamily: document.getElementById('ctrl-font-family').value,
+        fontSize: parseInt(document.getElementById('ctrl-font-size').value, 10),
+        textAlign: document.getElementById('ctrl-text-align').value,
+        textColor: document.getElementById('ctrl-text-color').value,
+        fontBold: document.getElementById('ctrl-font-bold').checked,
+        fontItalic: document.getElementById('ctrl-font-italic').checked,
+        customPatterns
       });
       editorEl.value = svg;
       savingsBadge.classList.add('hidden');
@@ -1126,9 +1261,17 @@
       document.getElementById('val-opacity').textContent = Math.round(parseFloat(e.target.value) * 100) + '%';
       applyBuilderToEditor();
     });
-    ['ctrl-motif', 'ctrl-bg-color', 'ctrl-pat-color', 'ctrl-accent-color', 'ctrl-orient'].forEach(id => {
+    ['ctrl-motif', 'ctrl-bg-color', 'ctrl-pat-color', 'ctrl-accent-color', 'ctrl-orient', 'ctrl-font-family', 'ctrl-text-align', 'ctrl-text-color'].forEach(id => {
       document.getElementById(id).addEventListener('change', applyBuilderToEditor);
     });
+    document.getElementById('ctrl-font-size').addEventListener('input', e => {
+      document.getElementById('val-font-size').textContent = e.target.value;
+      applyBuilderToEditor();
+    });
+    document.getElementById('ctrl-font-bold').addEventListener('change', applyBuilderToEditor);
+    document.getElementById('ctrl-font-italic').addEventListener('change', applyBuilderToEditor);
+
+    setupCustomSVGUploads();
     document.querySelectorAll('#badge-rotation-group .rot-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setBadgeAngle(parseInt(btn.dataset.angle, 10));
