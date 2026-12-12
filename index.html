@@ -81,7 +81,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.9 · 330×520mm · 3900×6150px @ 300DPI
+            v2.0 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -1770,35 +1770,17 @@ const MOTIF_SVGS = {"cartridges": "<linearGradient id=\"brass-body\" x1=\"0%\" y
         const url = URL.createObjectURL(blob);
         const img = new Image();
         await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-        // Unwrap the cut trapezoid into a rectangular texture that matches cylinder UVs
+        // Full rectangular texture from the cut region, stretched to cover cylinder
         const canvas = document.createElement('canvas');
         canvas.width = 2048;
-        canvas.height = Math.round(2048 * 52 / 29); // height/top-circumference ratio approx
+        canvas.height = 2048;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        // Source cut points in viewBox
-        const srcTopW = 3100 - 200;
-        const srcBotW = 2665 - 635;
-        const srcH = 5075 - 125;
-        // Draw by sampling horizontal slices
-        const slices = 128;
-        for (let i = 0; i < slices; i++) {
-          const t = i / (slices - 1);
-          const ySrc = 125 + t * srcH;
-          const wSrc = srcTopW + (srcBotW - srcTopW) * t;
-          const xSrc = 200 + (3100 - 200 - wSrc) / 2; // centered
-          const yDst = t * canvas.height;
-          const hDst = canvas.height / slices + 1;
-          ctx.drawImage(img,
-            xSrc * (img.width / 3300), ySrc * (img.height / 5200),
-            wSrc * (img.width / 3300), (srcH / slices) * (img.height / 5200),
-            0, yDst, canvas.width, hDst
-          );
-        }
+        // Draw the full source image scaled to fill, then we rely on cylinder UVs
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
         const tex = new THREE.CanvasTexture(canvas);
         tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
         tex.needsUpdate = true;
         threeMesh.material.map = tex;
         threeMesh.material.needsUpdate = true;
