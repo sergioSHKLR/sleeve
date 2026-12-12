@@ -65,6 +65,7 @@
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased h-screen flex flex-col overflow-hidden selection:bg-amber-500 selection:text-slate-950">
 
@@ -80,7 +81,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.4 · 330×520mm · 3900×6150px @ 300DPI
+            v1.5 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -439,6 +440,8 @@
           Import Image
           <input type="file" id="file-import-image" accept="image/*" class="hidden" />
         </label>
+        <button id="btn-pause-3d" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Pause</button>
+        <button id="btn-reset-view" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Reset View</button>
         <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
           <input type="checkbox" id="toggle-seam-3d" checked class="accent-emerald-400" /> Seam
         </label>
@@ -1694,20 +1697,32 @@
       threeSeam = new THREE.Line(seamGeom, seamMat);
       threeMesh.add(threeSeam);
 
+      threeControls = new THREE.OrbitControls(threeCamera, threeRenderer.domElement);
+      threeControls.enableDamping = true;
+      threeControls.dampingFactor = 0.05;
+      threeControls.autoRotate = true;
+      threeControls.autoRotateSpeed = 1.5;
+      threeControls.enablePan = true;
+      threeControls.minDistance = 10;
+      threeControls.maxDistance = 120;
+
+      let paused = false;
       function animate() {
         requestAnimationFrame(animate);
-        if (!is3dDragging) threeMesh.rotation.y += 0.005;
+        threeControls.update();
         threeRenderer.render(threeScene, threeCamera);
       }
       animate();
 
-      canvas.addEventListener('mousedown', e => { is3dDragging = true; lastMouseX = e.clientX; });
-      window.addEventListener('mouseup', () => is3dDragging = false);
-      window.addEventListener('mousemove', e => {
-        if (is3dDragging) {
-          threeMesh.rotation.y += (e.clientX - lastMouseX) * 0.01;
-          lastMouseX = e.clientX;
-        }
+      document.getElementById('btn-pause-3d').addEventListener('click', () => {
+        paused = !paused;
+        threeControls.autoRotate = !paused;
+        document.getElementById('btn-pause-3d').textContent = paused ? 'Resume' : 'Pause';
+      });
+      document.getElementById('btn-reset-view').addEventListener('click', () => {
+        threeCamera.position.set(0, 10, 45);
+        threeControls.target.set(0, 0, 0);
+        threeControls.update();
       });
 
       window.addEventListener('resize', () => {
