@@ -142,6 +142,10 @@
               <option value="saints_michael">Warrior Saint: St. Michael (Shield &amp; Blade)</option>
               <option value="saints_george">Warrior Saint: St. George (Cross &amp; Lance)</option>
               <option value="saints_maurice">Warrior Saint: St. Maurice (Heraldic Crest)</option>
+              <option value="saints_sebastian">Warrior Saint: St. Sebastian (Arrows)</option>
+              <option value="saints_louis">Warrior Saint: St. Louis IX (Fleurs-de-lis)</option>
+              <option value="saints_george_shield">St. George Cross Shield</option>
+              <option value="saints_michael_shield">St. Michael Cross Pommee Shield</option>
               <option value="tattoo_rose_dagger">Tattoo Heritage: Traditional Rose &amp; Dagger</option>
               <option value="tattoo_nautical_compass">Tattoo Heritage: Nautical Star &amp; Compass</option>
               <option value="tattoo_neotrad">Tattoo Heritage: Neo-Trad Filigree</option>
@@ -581,6 +585,43 @@
       <path d="M-32,-32 L32,-32 L26,22 C20,38 8,44 0,48 C-8,44 -20,38 -26,22 Z" fill="#7f1d1d" stroke="#fef3c7" stroke-width="4" />
       <polygon points="0,-24 9,-9 25,-9 12,2 17,18 0,9 -17,18 -12,2 -25,-9 -9,-9" fill="${accentColor}" stroke="#450a0a" stroke-width="2" />
     </g>`;
+        case 'saints_sebastian':
+          return `
+    <g id="saint-sebastian-crest">
+      <path d="M0,-40 L-8,-10 L8,-10 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+      <line x1="-25" y1="-20" x2="25" y2="20" stroke="#f59e0b" stroke-width="4" />
+      <line x1="-25" y1="20" x2="25" y2="-20" stroke="#f59e0b" stroke-width="4" />
+      <circle cx="-25" cy="-20" r="3" fill="#fef08a"/>
+      <circle cx="25" cy="20" r="3" fill="#fef08a"/>
+      <circle cx="-25" cy="20" r="3" fill="#fef08a"/>
+      <circle cx="25" cy="-20" r="3" fill="#fef08a"/>
+    </g>`;
+        case 'saints_louis':
+          return `
+    <g id="saint-louis-crest">
+      <path d="M0,-35 C-8,-25 -12,-15 -8,-5 C-12,5 -8,15 0,25 C8,15 12,5 8,-5 C12,-15 8,-25 0,-35 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+      <path d="M-15,-20 C-20,-28 -10,-32 -5,-22" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M15,-20 C20,-28 10,-32 5,-22" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="-4" y="-8" width="8" height="6" fill="#1e40af"/>
+    </g>`;
+        case 'saints_george_shield':
+          return `
+    <g id="george-shield">
+      <path d="M0,-45 L35,-30 L30,15 C25,35 12,48 0,52 C-12,48 -25,35 -30,15 L-35,-30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+      <rect x="-6" y="-40" width="12" height="80" fill="#dc2626"/>
+      <rect x="-32" y="-6" width="64" height="12" fill="#dc2626"/>
+    </g>`;
+        case 'saints_michael_shield':
+          return `
+    <g id="michael-shield">
+      <path d="M0,-45 L35,-30 L30,15 C25,35 12,48 0,52 C-12,48 -25,35 -30,15 L-35,-30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+      <line x1="0" y1="-35" x2="0" y2="35" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+      <line x1="-28" y1="0" x2="28" y2="0" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="0" cy="-35" r="6" fill="#dc2626"/>
+      <circle cx="0" cy="35" r="6" fill="#dc2626"/>
+      <circle cx="-28" cy="0" r="6" fill="#dc2626"/>
+      <circle cx="28" cy="0" r="6" fill="#dc2626"/>
+    </g>`;
         case 'tattoo_rose_dagger':
           return `
     <g id="trad-rose">
@@ -754,6 +795,42 @@
         <use href="#saint-maurice-crest" transform="translate(180,232) scale(1.18)" />
         <use href="#saint-maurice-crest" transform="translate(92,314) scale(0.92)" />
         <use href="#saint-maurice-crest" transform="translate(268,314) scale(0.92)" />
+      </g>`;
+      } else if (motif === 'saints_sebastian') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#saint-sebastian-crest" transform="translate(90,95) scale(1.1)" />
+        <use href="#saint-sebastian-crest" transform="translate(270,95) scale(1.1)" />
+        <use href="#saint-sebastian-crest" transform="translate(180,220) scale(1.25)" />
+        <use href="#saint-sebastian-crest" transform="translate(90,310) scale(0.95)" />
+        <use href="#saint-sebastian-crest" transform="translate(270,310) scale(0.95)" />
+      </g>`;
+      } else if (motif === 'saints_louis') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#saint-louis-crest" transform="translate(90,90) scale(1.15)" />
+        <use href="#saint-louis-crest" transform="translate(270,90) scale(1.15)" />
+        <use href="#saint-louis-crest" transform="translate(180,210) scale(1.3)" />
+        <use href="#saint-louis-crest" transform="translate(90,300) scale(1.0)" />
+        <use href="#saint-louis-crest" transform="translate(270,300) scale(1.0)" />
+      </g>`;
+      } else if (motif === 'saints_george_shield') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#george-shield" transform="translate(90,95) scale(1.05)" />
+        <use href="#george-shield" transform="translate(270,95) scale(1.05)" />
+        <use href="#george-shield" transform="translate(180,225) scale(1.2)" />
+        <use href="#george-shield" transform="translate(90,315) scale(0.9)" />
+        <use href="#george-shield" transform="translate(270,315) scale(0.9)" />
+      </g>`;
+      } else if (motif === 'saints_michael_shield') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#michael-shield" transform="translate(90,95) scale(1.05)" />
+        <use href="#michael-shield" transform="translate(270,95) scale(1.05)" />
+        <use href="#michael-shield" transform="translate(180,225) scale(1.2)" />
+        <use href="#michael-shield" transform="translate(90,315) scale(0.9)" />
+        <use href="#michael-shield" transform="translate(270,315) scale(0.9)" />
       </g>`;
       } else if (motif === 'tattoo_rose_dagger') {
         patternContent = `
