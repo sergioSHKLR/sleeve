@@ -1,0 +1,17 @@
+<g id="specwar-trident">
+<line x1="0" y1="-42" x2="0" y2="42" stroke="#f8fafc" stroke-width="5.5" />
+<path d="M-24,-12 L-24,-34 M24,-12 L24,-34 M-24,-12 Q0,4 24,-12" fill="none" stroke="{{accentColor}}" stroke-width="5.5" stroke-linecap="round" />
+<polygon points="0,-48 -8,-32 8,-32" fill="#f59e0b" />
+</g>
+<g id="specwar-dive-helm">
+<circle cx="0" cy="0" r="34" fill="#1e293b" stroke="#cbd5e1" stroke-width="4" />
+<rect x="-18" y="-12" width="36" height="18" rx="6" fill="#0f172a" stroke="{{accentColor}}" stroke-width="3" />
+<line x1="-18" y1="-3" x2="18" y2="-3" stroke="#94a3b8" stroke-width="2.5" />
+<circle cx="0" cy="18" r="6" fill="#f59e0b" />
+</g>
+<g id="specwar-eod-diamond">
+<polygon points="0,-42 32,0 0,42 -32,0" fill="#111827" stroke="#dc2626" stroke-width="4.5" />
+<line x1="0" y1="-26" x2="0" y2="26" stroke="#f8fafc" stroke-width="4" />
+<path d="M-12,-8 L0,-24 L12,-8" fill="none" stroke="{{accentColor}}" stroke-width="3.5" />
+<circle cx="0" cy="6" r="8" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
+</g>

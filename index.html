@@ -80,7 +80,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.3 · 330×520mm · 3900×6150px @ 300DPI
+            v1.4 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -510,417 +510,29 @@
      * Reusable full-color cartridge SVG fragment with brass casing, rim/extractor groove,
      * copper/bronze jacketed tip, primer ring, specular highlight, and dark backing shadow.
      */
-    function buildColorCartridgeDef() {
-      return `
-    <linearGradient id="brass-body" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#855814" />
-      <stop offset="28%" stop-color="#f3cf6b" />
-      <stop offset="52%" stop-color="#fff1b8" />
-      <stop offset="78%" stop-color="#c9932c" />
-      <stop offset="100%" stop-color="#6e460d" />
-    </linearGradient>
-    <linearGradient id="copper-tip" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c2d12" />
-      <stop offset="32%" stop-color="#ea580c" />
-      <stop offset="56%" stop-color="#fdba74" />
-      <stop offset="82%" stop-color="#c2410c" />
-      <stop offset="100%" stop-color="#5c200c" />
-    </linearGradient>
-    <g id="full-color-cartridge">
-      <!-- Dark backing / drop shadow for separation against any sleeve tone -->
-      <g transform="translate(5, 7)" opacity="0.72">
-        <rect x="0" y="34" width="28" height="82" rx="3" fill="#050505" />
-        <polygon points="0,34 5,18 23,18 28,34" fill="#050505" />
-        <path d="M6,18 Q14,-10 22,18 Z" fill="#050505" />
-        <rect x="-2" y="116" width="32" height="9" rx="2" fill="#050505" />
-      </g>
-      <!-- Jacketed copper/bronze projectile tip -->
-      <path d="M6,18 Q14,-11 22,18 Z" fill="url(#copper-tip)" stroke="#431407" stroke-width="1.4" />
-      <line x1="11" y1="5" x2="10" y2="16" stroke="#ffedd5" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-      <!-- Shoulder & neck -->
-      <polygon points="0,34 5,18 23,18 28,34" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
-      <!-- Brass casing body -->
-      <rect x="0" y="34" width="28" height="76" rx="2" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
-      <!-- Specular highlight streak -->
-      <rect x="8" y="21" width="4" height="86" rx="2" fill="#ffffff" opacity="0.32" />
-      <!-- Extractor groove & rim -->
-      <rect x="-1" y="109" width="30" height="5" fill="#451a03" />
-      <rect x="-2" y="114" width="32" height="10" rx="2" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
-      <!-- Base primer ring & firing pin dimple -->
-      <circle cx="14" cy="119" r="3.4" fill="#b45309" stroke="#292524" stroke-width="1" />
-      <circle cx="14" cy="119" r="1.1" fill="#1c1917" />
-    </g>`;
+    async function buildColorCartridgeDef() {
+      try {
+        const res = await fetch('assets/svgs/cartridges.svg');
+        if (!res.ok) return '';
+        return await res.text();
+      } catch (e) { console.warn(e); return ''; }
     }
 
-    /**
-     * Reusable full-color heraldic & geometric SVG <defs> fragments for the expanded motif library
-     */
-    function buildMotifDefs(motif, bgColor, patColor, accentColor) {
-      switch (motif) {
-        case 'templar':
-          return `
-    <g id="templar-cross">
-      <path d="M-44,-14 L-14,-14 L-14,-44 L14,-44 L14,-14 L44,-14 L44,14 L14,14 L14,44 L-14,44 L-14,14 L-44,14 Z" fill="#b91c1c" stroke="#fef3c7" stroke-width="3.5" />
-      <path d="M-36,-8 L-8,-8 L-8,-36 L8,-36 L8,-8 L36,-8 L36,8 L8,8 L8,36 L-8,36 L-8,8 L-36,8 Z" fill="#dc2626" />
-      <circle cx="0" cy="0" r="8" fill="${accentColor}" stroke="#450a0a" stroke-width="2.5" />
-    </g>`;
-        case 'hospitaller':
-          return `
-    <g id="maltese-cross">
-      <polygon points="0,0 -46,-18 -24,-10 -46,-46 -10,-24 -18,-46 0,0 18,-46 10,-24 46,-46 24,-10 46,-18 0,0 46,18 24,10 46,46 10,24 18,46 0,0 -18,46 -10,24 -46,46 -24,10 -46,18" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
-      <circle cx="0" cy="0" r="7" fill="${accentColor}" stroke="#0f172a" stroke-width="2" />
-    </g>`;
-        case 'naval':
-          return `
-    <g id="naval-emblem">
-      <circle cx="0" cy="-34" r="9" fill="none" stroke="${accentColor}" stroke-width="4.5" />
-      <line x1="0" y1="-25" x2="0" y2="38" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" />
-      <line x1="-22" y1="-12" x2="22" y2="-12" stroke="${accentColor}" stroke-width="5.5" stroke-linecap="round" />
-      <path d="M-30,14 Q-18,42 0,44 Q18,42 30,14" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" />
-      <polygon points="-30,14 -20,18 -26,28" fill="${accentColor}" />
-      <polygon points="30,14 20,18 26,28" fill="${accentColor}" />
-    </g>`;
-        case 'navy_vintage':
-          return `
-    <g id="navy-vintage-anchor">
-      <circle cx="0" cy="-36" r="10" fill="none" stroke="#f59e0b" stroke-width="4.5" />
-      <path d="M-26,-16 Q0,-28 26,-16" fill="none" stroke="#fef3c7" stroke-width="4" stroke-dasharray="6,4" />
-      <line x1="0" y1="-26" x2="0" y2="36" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round" />
-      <line x1="-22" y1="-12" x2="22" y2="-12" stroke="#d97706" stroke-width="5.5" stroke-linecap="round" />
-      <path d="M-32,12 Q-18,44 0,46 Q18,44 32,12" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" />
-      <path d="M-40,26 L40,26 L34,39 L-34,39 Z" fill="#0f172a" stroke="${accentColor}" stroke-width="2.5" />
-    </g>
-    <g id="navy-vintage-compass">
-      <circle cx="0" cy="0" r="34" fill="#0f172a" stroke="#f59e0b" stroke-width="3.5" />
-      <polygon points="0,-30 7,-7 0,0 -7,-7" fill="#dc2626" />
-      <polygon points="0,30 7,7 0,0 -7,7" fill="#f8fafc" />
-      <polygon points="30,0 7,7 0,0 7,-7" fill="${accentColor}" />
-      <polygon points="-30,0 -7,7 0,0 -7,-7" fill="#94a3b8" />
-    </g>`;
-        case 'navy_specwar':
-          return `
-    <g id="specwar-trident">
-      <line x1="0" y1="-42" x2="0" y2="42" stroke="#f8fafc" stroke-width="5.5" />
-      <path d="M-24,-12 L-24,-34 M24,-12 L24,-34 M-24,-12 Q0,4 24,-12" fill="none" stroke="${accentColor}" stroke-width="5.5" stroke-linecap="round" />
-      <polygon points="0,-48 -8,-32 8,-32" fill="#f59e0b" />
-    </g>
-    <g id="specwar-dive-helm">
-      <circle cx="0" cy="0" r="34" fill="#1e293b" stroke="#cbd5e1" stroke-width="4" />
-      <rect x="-18" y="-12" width="36" height="18" rx="6" fill="#0f172a" stroke="${accentColor}" stroke-width="3" />
-      <line x1="-18" y1="-3" x2="18" y2="-3" stroke="#94a3b8" stroke-width="2.5" />
-      <circle cx="0" cy="18" r="6" fill="#f59e0b" />
-    </g>
-    <g id="specwar-eod-diamond">
-      <polygon points="0,-42 32,0 0,42 -32,0" fill="#111827" stroke="#dc2626" stroke-width="4.5" />
-      <line x1="0" y1="-26" x2="0" y2="26" stroke="#f8fafc" stroke-width="4" />
-      <path d="M-12,-8 L0,-24 L12,-8" fill="none" stroke="${accentColor}" stroke-width="3.5" />
-      <circle cx="0" cy="6" r="8" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
-    </g>`;
-        case 'saints_michael':
-          return `
-    <g id="saint-michael-crest">
-      <path d="M0,-42 L34,-24 L28,16 C24,34 12,44 0,48 C-12,44 -24,34 -28,16 L-34,-24 Z" fill="#1e1b4b" stroke="#f59e0b" stroke-width="4" />
-      <line x1="0" y1="-34" x2="0" y2="38" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" />
-      <line x1="-22" y1="-16" x2="22" y2="-16" stroke="${accentColor}" stroke-width="6" stroke-linecap="round" />
-      <polygon points="0,-46 -7,-32 7,-32" fill="#dc2626" />
-    </g>`;
-        case 'saints_george':
-          return `
-    <g id="saint-george-crest">
-      <circle cx="0" cy="0" r="38" fill="#f8fafc" stroke="#0f172a" stroke-width="4" />
-      <rect x="-9" y="-36" width="18" height="72" fill="#dc2626" />
-      <rect x="-36" y="-9" width="72" height="18" fill="#dc2626" />
-      <line x1="-28" y1="28" x2="28" y2="-28" stroke="${accentColor}" stroke-width="5.5" stroke-linecap="round" />
-      <polygon points="32,-32 18,-28 28,-18" fill="#f59e0b" />
-    </g>`;
-        case 'saints_maurice':
-          return `
-    <g id="saint-maurice-crest">
-      <path d="M-32,-32 L32,-32 L26,22 C20,38 8,44 0,48 C-8,44 -20,38 -26,22 Z" fill="#7f1d1d" stroke="#fef3c7" stroke-width="4" />
-      <polygon points="0,-24 9,-9 25,-9 12,2 17,18 0,9 -17,18 -12,2 -25,-9 -9,-9" fill="${accentColor}" stroke="#450a0a" stroke-width="2" />
-    </g>`;
-        case 'saints_sebastian':
-          return `
-    <g id="saint-sebastian-crest">
-      <path d="M0,-40 L-8,-10 L8,-10 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
-      <line x1="-25" y1="-20" x2="25" y2="20" stroke="#f59e0b" stroke-width="4" />
-      <line x1="-25" y1="20" x2="25" y2="-20" stroke="#f59e0b" stroke-width="4" />
-      <circle cx="-25" cy="-20" r="3" fill="#fef08a"/>
-      <circle cx="25" cy="20" r="3" fill="#fef08a"/>
-      <circle cx="-25" cy="20" r="3" fill="#fef08a"/>
-      <circle cx="25" cy="-20" r="3" fill="#fef08a"/>
-    </g>`;
-        case 'saints_louis':
-          return `
-    <g id="saint-louis-crest">
-      <path d="M0,-35 C-8,-25 -12,-15 -8,-5 C-12,5 -8,15 0,25 C8,15 12,5 8,-5 C12,-15 8,-25 0,-35 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
-      <path d="M-15,-20 C-20,-28 -10,-32 -5,-22" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
-      <path d="M15,-20 C20,-28 10,-32 5,-22" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
-      <rect x="-4" y="-8" width="8" height="6" fill="#1e40af"/>
-    </g>`;
-        case 'saints_george_shield':
-          return `
-    <g id="george-shield">
-      <path d="M0,-45 L35,-30 L30,15 C25,35 12,48 0,52 C-12,48 -25,35 -30,15 L-35,-30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
-      <rect x="-6" y="-40" width="12" height="80" fill="#dc2626"/>
-      <rect x="-32" y="-6" width="64" height="12" fill="#dc2626"/>
-    </g>`;
-        case 'saints_michael_shield':
-          return `
-    <g id="michael-shield">
-      <path d="M0,-45 L35,-30 L30,15 C25,35 12,48 0,52 C-12,48 -25,35 -30,15 L-35,-30 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
-      <line x1="0" y1="-35" x2="0" y2="35" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
-      <line x1="-28" y1="0" x2="28" y2="0" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="0" cy="-35" r="6" fill="#dc2626"/>
-      <circle cx="0" cy="35" r="6" fill="#dc2626"/>
-      <circle cx="-28" cy="0" r="6" fill="#dc2626"/>
-      <circle cx="28" cy="0" r="6" fill="#dc2626"/>
-    </g>`;
-        case 'flintlock_musket':
-          return `
-    <g id="flintlock-musket">
-      <rect x="-40" y="-4" width="80" height="8" fill="#4b5563" stroke="#1f2937" stroke-width="1"/>
-      <path d="M-35,-8 L-25,0 L-35,8 Z" fill="#78350f"/>
-      <rect x="-30" y="-6" width="15" height="12" fill="#92400e"/>
-      <circle cx="-32" cy="-2" r="2" fill="#1f2937"/>
-    </g>`;
-        case 'flintlock_pistol':
-          return `
-    <g id="flintlock-pistol">
-      <rect x="-25" y="-3" width="40" height="6" fill="#4b5563" stroke="#1f2937"/>
-      <path d="M-20,-6 L-10,0 L-20,6 Z" fill="#78350f"/>
-      <rect x="-18" y="-5" width="10" height="10" fill="#92400e"/>
-    </g>`;
-        case 'm1_garand':
-          return `
-    <g id="m1-garand">
-      <rect x="-45" y="-5" width="90" height="10" fill="#374151" stroke="#111827" stroke-width="1.5"/>
-      <path d="M-40,-8 L-20,0 L-40,8 Z" fill="#78350f"/>
-      <rect x="-35" y="-7" width="20" height="14" fill="#92400e"/>
-      <rect x="20" y="-3" width="15" height="6" fill="#1f2937"/>
-    </g>`;
-        case 'm1911':
-          return `
-    <g id="m1911">
-      <rect x="-15" y="-6" width="30" height="12" fill="#1f2937" stroke="#000" stroke-width="1"/>
-      <rect x="-10" y="-4" width="20" height="8" fill="#374151"/>
-      <path d="M5,-2 L12,0 L5,2 Z" fill="#4b5563"/>
-    </g>`;
-        case 'm16a1':
-          return `
-    <g id="m16a1">
-      <rect x="-50" y="-4" width="100" height="8" fill="#1f2937" stroke="#000" stroke-width="1"/>
-      <path d="M-45,-7 L-25,0 L-45,7 Z" fill="#111827"/>
-      <rect x="-40" y="-6" width="18" height="12" fill="#374151"/>
-      <rect x="25" y="-3" width="20" height="6" fill="#1f2937"/>
-    </g>`;
-        case 'm4':
-          return `
-    <g id="m4">
-      <rect x="-40" y="-4" width="80" height="8" fill="#1f2937" stroke="#000"/>
-      <path d="M-35,-7 L-15,0 L-35,7 Z" fill="#111827"/>
-      <rect x="-30" y="-6" width="15" height="12" fill="#374151"/>
-      <rect x="15" y="-3" width="18" height="6" fill="#1f2937"/>
-    </g>`;
-        case 'm9':
-          return `
-    <g id="m9">
-      <rect x="-12" y="-5" width="28" height="10" fill="#1f2937" stroke="#000"/>
-      <rect x="-8" y="-3" width="18" height="6" fill="#374151"/>
-      <path d="M8,-2 L14,0 L8,2 Z" fill="#4b5563"/>
-    </g>`;
-        case 'm17':
-          return `
-    <g id="m17">
-      <rect x="-14" y="-5" width="32" height="10" fill="#1f2937" stroke="#000"/>
-      <rect x="-10" y="-3" width="20" height="6" fill="#374151"/>
-      <path d="M10,-2 L16,0 L10,2 Z" fill="#4b5563"/>
-    </g>`;
-        case 'pres_washington':
-          return `
-    <g id="pres-washington">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="18" font-weight="bold" fill="#fbbf24">GW</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">1</text>
-    </g>`;
-        case 'pres_adams':
-          return `
-    <g id="pres-adams">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="16" font-weight="bold" fill="#fbbf24">JA</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">2</text>
-    </g>`;
-        case 'pres_lincoln':
-          return `
-    <g id="pres-lincoln">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="16" font-weight="bold" fill="#fbbf24">AL</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">16</text>
-    </g>`;
-        case 'pres_coolidge':
-          return `
-    <g id="pres-coolidge">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="14" font-weight="bold" fill="#fbbf24">CC</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">30</text>
-    </g>`;
-        case 'pres_eisenhower':
-          return `
-    <g id="pres-eisenhower">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="14" font-weight="bold" fill="#fbbf24">DE</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">34</text>
-    </g>`;
-        case 'pres_reagan':
-          return `
-    <g id="pres-reagan">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="8" text-anchor="middle" font-size="16" font-weight="bold" fill="#fbbf24">RR</text>
-      <text x="0" y="28" text-anchor="middle" font-size="10" fill="#f8fafc">40</text>
-    </g>`;
-        case 'pres_trump':
-          return `
-    <g id="pres-trump">
-      <path d="M0,-40 L15,-20 L35,-25 L20,-5 L40,10 L15,5 L20,30 L0,15 L-20,30 L-15,5 L-40,10 L-20,-5 L-35,-25 L-15,-20 Z" fill="#1e40af" stroke="#fbbf24" stroke-width="2"/>
-      <text x="0" y="5" text-anchor="middle" font-size="14" font-weight="bold" fill="#fbbf24">DT</text>
-      <text x="0" y="22" text-anchor="middle" font-size="8" fill="#f8fafc">45/47</text>
-    </g>`;
-        case 'navy_e4_red':
-          return `
-    <g id="navy-e4-red">
-      <path d="M-20,10 L0,-15 L20,10" fill="none" stroke="#dc2626" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="0" cy="15" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e4_gold':
-          return `
-    <g id="navy-e4-gold">
-      <path d="M-20,10 L0,-15 L20,10" fill="none" stroke="#fbbf24" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="0" cy="15" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e5_red':
-          return `
-    <g id="navy-e5-red">
-      <path d="M-22,5 L0,-20 L22,5" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M-18,12 L0,-8 L18,12" fill="none" stroke="#dc2626" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="0" cy="18" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e5_gold':
-          return `
-    <g id="navy-e5-gold">
-      <path d="M-22,5 L0,-20 L22,5" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M-18,12 L0,-8 L18,12" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linejoin="round"/>
-      <circle cx="0" cy="18" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e6_red':
-          return `
-    <g id="navy-e6-red">
-      <path d="M-24,0 L0,-25 L24,0" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M-20,8 L0,-12 L20,8" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M-16,16 L0,0 L16,16" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linejoin="round"/>
-      <circle cx="0" cy="22" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e6_gold':
-          return `
-    <g id="navy-e6-gold">
-      <path d="M-24,0 L0,-25 L24,0" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M-20,8 L0,-12 L20,8" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linejoin="round"/>
-      <path d="M-16,16 L0,0 L16,16" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linejoin="round"/>
-      <circle cx="0" cy="22" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e7_red':
-          return `
-    <g id="navy-e7-red">
-      <path d="M-24,-5 L0,-30 L24,-5" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-20,4 L0,-16 L20,4" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-16,13 L0,-5 L16,13" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-28,20 Q0,35 28,20" fill="none" stroke="#dc2626" stroke-width="5"/>
-      <circle cx="0" cy="28" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'navy_e7_gold':
-          return `
-    <g id="navy-e7-gold">
-      <path d="M-24,-5 L0,-30 L24,-5" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-20,4 L0,-16 L20,4" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-16,13 L0,-5 L16,13" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M-28,20 Q0,35 28,20" fill="none" stroke="#fbbf24" stroke-width="5"/>
-      <circle cx="0" cy="28" r="4" fill="#1e40af"/>
-    </g>`;
-        case 'tattoo_rose_dagger':
-          return `
-    <g id="trad-rose">
-      <circle cx="0" cy="0" r="28" fill="#b91c1c" stroke="#0f172a" stroke-width="3.5" />
-      <path d="M-18,-6 C-12,-22 12,-22 18,-6 C12,8 -12,8 -18,-6 Z" fill="#ef4444" stroke="#450a0a" stroke-width="2.5" />
-      <path d="M-26,14 C-16,28 16,28 26,14" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" />
-      <circle cx="0" cy="-4" r="6" fill="#fecaca" />
-    </g>
-    <g id="trad-dagger">
-      <polygon points="0,-44 9,-8 -9,-8" fill="#e2e8f0" stroke="#0f172a" stroke-width="3" />
-      <rect x="-24" y="-12" width="48" height="9" rx="3" fill="${accentColor}" stroke="#0f172a" stroke-width="2.5" />
-      <rect x="-6" y="-3" width="12" height="32" rx="2" fill="#991b1b" stroke="#0f172a" stroke-width="2.5" />
-      <circle cx="0" cy="34" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5" />
-    </g>`;
-        case 'tattoo_nautical_compass':
-          return `
-    <g id="nautical-star-compass">
-      <circle cx="0" cy="0" r="36" fill="none" stroke="${accentColor}" stroke-width="3.5" stroke-dasharray="8,5" />
-      <polygon points="0,-42 11,-11 42,0 11,11 0,42 -11,11 -42,0 -11,-11" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
-      <polygon points="0,-42 11,-11 0,0" fill="#0f172a" />
-      <polygon points="42,0 11,11 0,0" fill="#0f172a" />
-      <polygon points="0,42 -11,11 0,0" fill="#0f172a" />
-      <polygon points="-42,0 -11,-11 0,0" fill="#0f172a" />
-      <circle cx="0" cy="0" r="8" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
-    </g>`;
-        case 'tattoo_neotrad':
-          return `
-    <g id="neotrad-filigree">
-      <path d="M-36,24 C-42,-14 -12,-40 0,-42 C12,-40 42,-14 36,24 C22,12 12,38 0,42 C-12,38 -22,12 -36,24 Z" fill="#1e293b" stroke="${accentColor}" stroke-width="4" />
-      <path d="M-20,-4 C-8,-22 8,-22 20,-4 C10,16 -10,16 -20,-4 Z" fill="#0d9488" stroke="#f8fafc" stroke-width="2.5" />
-      <circle cx="0" cy="-4" r="6" fill="#f59e0b" />
-    </g>`;
-        case 'star_lattice':
-          return `
-    <g id="star-david-tile">
-      <polygon points="0,-44 38,22 -38,22" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linejoin="round" />
-      <polygon points="0,44 38,-22 -38,-22" fill="none" stroke="${accentColor}" stroke-width="5" stroke-linejoin="round" />
-      <circle cx="0" cy="0" r="9" fill="#1d4ed8" stroke="#fef08a" stroke-width="2.5" />
-    </g>`;
-        case 'chevron_stripes':
-          return `
-    <g id="us-chevron-tile">
-      <rect x="0" y="0" width="360" height="360" fill="#0f172a" />
-      <path d="M0,60 L180,150 L360,60 L360,105 L180,195 L0,105 Z" fill="#dc2626" />
-      <path d="M0,105 L180,195 L360,105 L360,145 L180,235 L0,145 Z" fill="#f8fafc" />
-      <path d="M0,210 L180,300 L360,210 L360,255 L180,345 L0,255 Z" fill="#b91c1c" />
-      <path d="M0,255 L180,345 L360,255 L360,295 L180,385 L0,295 Z" fill="#e2e8f0" />
-      <polygon points="90,26 96,40 111,40 99,49 104,63 90,54 76,63 81,49 69,40 84,40" fill="#f8fafc" />
-      <polygon points="270,26 276,40 291,40 279,49 284,63 270,54 256,63 261,49 249,40 264,40" fill="${accentColor}" />
-    </g>`;
-        case 'xx_xy':
-          return `
-    <g id="chrom-xx">
-      <path d="M-24,-42 L24,42 M24,-42 L-24,42" stroke="#2563eb" stroke-width="11" stroke-linecap="round" />
-      <circle cx="0" cy="0" r="6" fill="#f8fafc" />
-    </g>
-    <g id="chrom-xy">
-      <path d="M-22,-42 L0,-4 L22,-42 M0,-4 L0,42" stroke="#dc2626" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="0" cy="0" r="6" fill="${accentColor}" />
-    </g>`;
-        case 'war_crest':
-          return `
-    <g id="war-shield">
-      <path d="M0,-44 L38,-28 L32,12 C28,32 14,44 0,50 C-14,44 -28,32 -32,12 L-38,-28 Z" fill="#1e293b" stroke="${accentColor}" stroke-width="4.5" />
-      <path d="M-22,-18 L22,26 M22,-18 L-22,26" stroke="#e2e8f0" stroke-width="5.5" stroke-linecap="round" />
-      <circle cx="0" cy="2" r="8" fill="#b91c1c" stroke="#fef08a" stroke-width="2.5" />
-    </g>`;
-        default:
-          return '';
-      }
+    async function buildMotifDefs(motif, bgColor, patColor, accentColor) {
+      if (motif === 'none' || motif === 'blank' || motif === 'solid' || motif === 'cartridges') return '';
+      try {
+        const res = await fetch(`assets/svgs/${motif}.svg`);
+        if (!res.ok) return '';
+        let content = await res.text();
+        content = content
+          .replace(/\{\{accentColor\}\}/g, accentColor)
+          .replace(/\{\{patColor\}\}/g, patColor)
+          .replace(/\{\{bgColor\}\}/g, bgColor);
+        return content;
+      } catch (e) { console.warn(e); return ''; }
     }
 
-    /**
-     * Builds the complete SVG markup from builder parameters
-     */
-    function buildMasterSVG({
+    async function buildMasterSVG({
       motif = 'none',
       bgColor = '#ffffff',
       patColor = '#38342e',
@@ -1384,8 +996,8 @@
         }
       });
 
-      const cartridgeDef = motif === 'cartridges' ? buildColorCartridgeDef() : '';
-      const extraMotifDef = buildMotifDefs(motif, bgColor, patColor, accentColor);
+      const cartridgeDef = motif === 'cartridges' ? await buildColorCartridgeDef() : '';
+      const extraMotifDef = await buildMotifDefs(motif, bgColor, patColor, accentColor);
       const patternDef = motif === 'solid' && !customPatternContent
         ? ''
         : `
@@ -1734,13 +1346,13 @@
         });
       });
     }
-    function applyBuilderToEditor() {
+    async function applyBuilderToEditor() {
       const customPatterns = customSVGs.map((svg, i) => svg ? {
         content: svg.content,
         occ: parseInt(document.getElementById(`svg-occ-${i+1}`).value, 10)
       } : null).filter(Boolean);
 
-      const svg = buildMasterSVG({
+      const svg = await buildMasterSVG({
         motif: document.getElementById('ctrl-motif').value,
         bgColor: document.getElementById('ctrl-bg-color').value,
         patColor: document.getElementById('ctrl-pat-color').value,

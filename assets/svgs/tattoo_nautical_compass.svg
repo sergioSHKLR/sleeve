@@ -1,0 +1,9 @@
+<g id="nautical-star-compass">
+<circle cx="0" cy="0" r="36" fill="none" stroke="{{accentColor}}" stroke-width="3.5" stroke-dasharray="8,5" />
+<polygon points="0,-42 11,-11 42,0 11,11 0,42 -11,11 -42,0 -11,-11" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+<polygon points="0,-42 11,-11 0,0" fill="#0f172a" />
+<polygon points="42,0 11,11 0,0" fill="#0f172a" />
+<polygon points="0,42 -11,11 0,0" fill="#0f172a" />
+<polygon points="-42,0 -11,-11 0,0" fill="#0f172a" />
+<circle cx="0" cy="0" r="8" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
+</g>

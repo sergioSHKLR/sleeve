@@ -1,0 +1,38 @@
+<linearGradient id="brass-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#855814" />
+      <stop offset="28%" stop-color="#f3cf6b" />
+      <stop offset="52%" stop-color="#fff1b8" />
+      <stop offset="78%" stop-color="#c9932c" />
+      <stop offset="100%" stop-color="#6e460d" />
+    </linearGradient>
+    <linearGradient id="copper-tip" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12" />
+      <stop offset="32%" stop-color="#ea580c" />
+      <stop offset="56%" stop-color="#fdba74" />
+      <stop offset="82%" stop-color="#c2410c" />
+      <stop offset="100%" stop-color="#5c200c" />
+    </linearGradient>
+    <g id="full-color-cartridge">
+      <!-- Dark backing / drop shadow for separation against any sleeve tone -->
+      <g transform="translate(5, 7)" opacity="0.72">
+        <rect x="0" y="34" width="28" height="82" rx="3" fill="#050505" />
+        <polygon points="0,34 5,18 23,18 28,34" fill="#050505" />
+        <path d="M6,18 Q14,-10 22,18 Z" fill="#050505" />
+        <rect x="-2" y="116" width="32" height="9" rx="2" fill="#050505" />
+      </g>
+      <!-- Jacketed copper/bronze projectile tip -->
+      <path d="M6,18 Q14,-11 22,18 Z" fill="url(#copper-tip)" stroke="#431407" stroke-width="1.4" />
+      <line x1="11" y1="5" x2="10" y2="16" stroke="#ffedd5" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+      <!-- Shoulder & neck -->
+      <polygon points="0,34 5,18 23,18 28,34" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
+      <!-- Brass casing body -->
+      <rect x="0" y="34" width="28" height="76" rx="2" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
+      <!-- Specular highlight streak -->
+      <rect x="8" y="21" width="4" height="86" rx="2" fill="#ffffff" opacity="0.32" />
+      <!-- Extractor groove & rim -->
+      <rect x="-1" y="109" width="30" height="5" fill="#451a03" />
+      <rect x="-2" y="114" width="32" height="10" rx="2" fill="url(#brass-body)" stroke="#451a03" stroke-width="1.4" />
+      <!-- Base primer ring & firing pin dimple -->
+      <circle cx="14" cy="119" r="3.4" fill="#b45309" stroke="#292524" stroke-width="1" />
+      <circle cx="14" cy="119" r="1.1" fill="#1c1917" />
+    </g>

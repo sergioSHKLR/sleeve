@@ -1,0 +1,9 @@
+<g id="saint-sebastian-crest">
+<path d="M0,-40 L-8,-10 L8,-10 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+<line x1="-25" y1="-20" x2="25" y2="20" stroke="#f59e0b" stroke-width="4" />
+<line x1="-25" y1="20" x2="25" y2="-20" stroke="#f59e0b" stroke-width="4" />
+<circle cx="-25" cy="-20" r="3" fill="#fef08a"/>
+<circle cx="25" cy="20" r="3" fill="#fef08a"/>
+<circle cx="-25" cy="20" r="3" fill="#fef08a"/>
+<circle cx="25" cy="-20" r="3" fill="#fef08a"/>
+</g>

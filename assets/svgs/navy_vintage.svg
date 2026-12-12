@@ -1,0 +1,15 @@
+<g id="navy-vintage-anchor">
+<circle cx="0" cy="-36" r="10" fill="none" stroke="#f59e0b" stroke-width="4.5" />
+<path d="M-26,-16 Q0,-28 26,-16" fill="none" stroke="#fef3c7" stroke-width="4" stroke-dasharray="6,4" />
+<line x1="0" y1="-26" x2="0" y2="36" stroke="#e2e8f0" stroke-width="6.5" stroke-linecap="round" />
+<line x1="-22" y1="-12" x2="22" y2="-12" stroke="#d97706" stroke-width="5.5" stroke-linecap="round" />
+<path d="M-32,12 Q-18,44 0,46 Q18,44 32,12" fill="none" stroke="#f8fafc" stroke-width="6.5" stroke-linecap="round" />
+<path d="M-40,26 L40,26 L34,39 L-34,39 Z" fill="#0f172a" stroke="{{accentColor}}" stroke-width="2.5" />
+</g>
+<g id="navy-vintage-compass">
+<circle cx="0" cy="0" r="34" fill="#0f172a" stroke="#f59e0b" stroke-width="3.5" />
+<polygon points="0,-30 7,-7 0,0 -7,-7" fill="#dc2626" />
+<polygon points="0,30 7,7 0,0 -7,7" fill="#f8fafc" />
+<polygon points="30,0 7,7 0,0 7,-7" fill="{{accentColor}}" />
+<polygon points="-30,0 -7,7 0,0 -7,-7" fill="#94a3b8" />
+</g>
