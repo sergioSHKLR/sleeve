@@ -317,7 +317,11 @@
             <button id="btn-import-svg" class="py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">
               Load .SVG File
             </button>
+            <button id="btn-import-canvas" class="py-1.5 px-3 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 border border-emerald-700 font-medium transition">
+              Import Canvas Image
+            </button>
             <input type="file" id="file-input" accept=".svg,image/svg+xml" class="hidden" />
+            <input type="file" id="file-canvas-image" accept="image/*" class="hidden" />
           </div>
         </div>
       </div>
@@ -1817,6 +1821,68 @@
         showToast(`Loaded ${file.name}`);
       };
       reader.readAsText(file);
+    });
+
+    // Import full canvas image, trim/crop to template aspect, embed as artwork
+    document.getElementById('btn-import-canvas').addEventListener('click', () => {
+      document.getElementById('file-canvas-image').click();
+    });
+    document.getElementById('file-canvas-image').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          // Template aspect 330:520
+          const targetRatio = 330 / 520;
+          const srcRatio = img.width / img.height;
+          let sx, sy, sw, sh;
+          if (srcRatio > targetRatio) {
+            // wider: crop sides
+            sh = img.height;
+            sw = img.height * targetRatio;
+            sx = (img.width - sw) / 2;
+            sy = 0;
+          } else {
+            // taller: crop top/bottom
+            sw = img.width;
+            sh = img.width / targetRatio;
+            sx = 0;
+            sy = (img.height - sh) / 2;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = 3300;
+          canvas.height = 5200;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 3300, 5200);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          // Build minimal SVG with the image as full artwork
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="330mm" height="520mm" viewBox="0 0 3300 5200">
+  <defs>
+    <clipPath id="sleeve-cut-clip">
+      <polygon points="200,125 3100,125 2665,5075 635,5075" />
+    </clipPath>
+  </defs>
+  <g id="artwork">
+    <image x="0" y="0" width="3300" height="5200" href="${dataUrl}" preserveAspectRatio="none" />
+  </g>
+  <g id="guides" fill="none" stroke-width="8">
+    <rect id="guide-bleed" x="4" y="4" width="3292" height="5192" stroke="#f43f5e" />
+    <polygon id="guide-cut" points="200,125 3100,125 2665,5075 635,5075" stroke="#22d3ee" stroke-dasharray="28,16" />
+    <polygon id="guide-seam" points="400,325 2900,325 2465,4875 835,4875" stroke="#34d399" stroke-dasharray="18,14" />
+    <rect id="guide-hero" x="1200" y="900" width="900" height="3400" stroke="#fbbf24" stroke-dasharray="22,12" />
+    <line id="guide-axis" x1="1650" y1="0" x2="1650" y2="5200" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="12,24" />
+  </g>
+</svg>`;
+          editorEl.value = svg;
+          savingsBadge.classList.add('hidden');
+          renderPreview();
+          showToast(`Imported & trimmed ${file.name} to template`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     });
 
     // Optimization & Prettify Buttons
