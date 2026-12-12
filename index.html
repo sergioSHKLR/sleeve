@@ -80,7 +80,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.2 · 330×520mm · 3900×6150px @ 300DPI
+            v1.3 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -2040,7 +2040,7 @@
     // ===== 3D TAPERED CYLINDER PREVIEW =====
     let threeScene, threeCamera, threeRenderer, threeMesh, threeSeam, threeControls;
     let importedTexture = null;
-    let isDragging = false;
+    let is3dDragging = false;
     let lastMouseX = 0;
 
     function init3D() {
@@ -2084,15 +2084,15 @@
 
       function animate() {
         requestAnimationFrame(animate);
-        if (!isDragging) threeMesh.rotation.y += 0.005;
+        if (!is3dDragging) threeMesh.rotation.y += 0.005;
         threeRenderer.render(threeScene, threeCamera);
       }
       animate();
 
-      canvas.addEventListener('mousedown', e => { isDragging = true; lastMouseX = e.clientX; });
-      window.addEventListener('mouseup', () => isDragging = false);
+      canvas.addEventListener('mousedown', e => { is3dDragging = true; lastMouseX = e.clientX; });
+      window.addEventListener('mouseup', () => is3dDragging = false);
       window.addEventListener('mousemove', e => {
-        if (isDragging) {
+        if (is3dDragging) {
           threeMesh.rotation.y += (e.clientX - lastMouseX) * 0.01;
           lastMouseX = e.clientX;
         }
