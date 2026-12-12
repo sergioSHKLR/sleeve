@@ -81,7 +81,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.5 · 330×520mm · 3900×6150px @ 300DPI
+            v1.7 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -324,6 +324,13 @@
             </button>
             <input type="file" id="file-input" accept=".svg,image/svg+xml" class="hidden" />
             <input type="file" id="file-canvas-image" accept="image/*" class="hidden" />
+            <div id="image-transform-controls" class="hidden sm:col-span-2 mt-2 p-2 bg-slate-800/50 rounded border border-slate-700 text-[11px] space-y-1">
+              <div class="font-semibold text-slate-300">Canvas Image Transform</div>
+              <div class="flex items-center gap-2"><span>Scale</span><input type="range" id="img-scale" min="0.5" max="2" step="0.01" value="1" class="flex-1 accent-emerald-400"><span id="img-scale-val">1.00</span></div>
+              <div class="flex items-center gap-2"><span>X</span><input type="range" id="img-x" min="-1000" max="1000" step="10" value="0" class="flex-1 accent-emerald-400"><span id="img-x-val">0</span></div>
+              <div class="flex items-center gap-2"><span>Y</span><input type="range" id="img-y" min="-1000" max="1000" step="10" value="0" class="flex-1 accent-emerald-400"><span id="img-y-val">0</span></div>
+              <button id="btn-apply-img-transform" class="px-2 py-1 rounded bg-emerald-600 text-white text-xs">Apply Transform</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1483,7 +1490,7 @@
     </clipPath>
   </defs>
   <g id="artwork">
-    <image x="0" y="0" width="3300" height="5200" href="${dataUrl}" preserveAspectRatio="none" />
+    <image id="imported-canvas" x="0" y="0" width="3300" height="5200" href="${dataUrl}" preserveAspectRatio="none" transform="translate(0,0) scale(1)" />
   </g>
   <g id="guides" fill="none" stroke-width="8">
     <rect id="guide-bleed" x="4" y="4" width="3292" height="5192" stroke="#f43f5e" />
@@ -1497,6 +1504,7 @@
           savingsBadge.classList.add('hidden');
           renderPreview();
           showToast(`Imported & trimmed ${file.name} to template`);
+          document.getElementById('image-transform-controls').classList.remove('hidden');
         };
         img.src = ev.target.result;
       };
@@ -1504,6 +1512,28 @@
     });
 
     // Optimization & Prettify Buttons
+    function applyImageTransform() {
+      const scale = parseFloat(document.getElementById('img-scale').value);
+      const x = parseInt(document.getElementById('img-x').value, 10);
+      const y = parseInt(document.getElementById('img-y').value, 10);
+      document.getElementById('img-scale-val').textContent = scale.toFixed(2);
+      document.getElementById('img-x-val').textContent = x;
+      document.getElementById('img-y-val').textContent = y;
+      const code = editorEl.value;
+      const updated = code.replace(
+        /(<image id="imported-canvas"[^>]*transform=")[^"]*(")/,
+        `$1translate(${x},${y}) scale(${scale})$2`
+      );
+      if (updated !== code) {
+        editorEl.value = updated;
+        renderPreview();
+      }
+    }
+    document.getElementById('btn-apply-img-transform').addEventListener('click', applyImageTransform);
+    ['img-scale','img-x','img-y'].forEach(id => {
+      document.getElementById(id).addEventListener('input', applyImageTransform);
+    });
+
     document.getElementById('btn-prettify').addEventListener('click', () => {
       editorEl.value = prettifySVGString(editorEl.value);
       savingsBadge.classList.add('hidden');
@@ -1747,6 +1777,16 @@
         canvas.width = 2048;
         canvas.height = Math.round(2048 * 520 / 330);
         const ctx = canvas.getContext('2d');
+        // Clip to cut polygon (scaled from viewBox 3300x5200)
+        const sx = canvas.width / 3300;
+        const sy = canvas.height / 5200;
+        ctx.beginPath();
+        ctx.moveTo(200 * sx, 125 * sy);
+        ctx.lineTo(3100 * sx, 125 * sy);
+        ctx.lineTo(2665 * sx, 5075 * sy);
+        ctx.lineTo(635 * sx, 5075 * sy);
+        ctx.closePath();
+        ctx.clip();
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
         const tex = new THREE.CanvasTexture(canvas);
