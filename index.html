@@ -146,6 +146,14 @@
               <option value="saints_louis">Warrior Saint: St. Louis IX (Fleurs-de-lis)</option>
               <option value="saints_george_shield">St. George Cross Shield</option>
               <option value="saints_michael_shield">St. Michael Cross Pommee Shield</option>
+              <option value="flintlock_musket">Flintlock Musket (Continental)</option>
+              <option value="flintlock_pistol">Flintlock Pistol</option>
+              <option value="m1_garand">M1 Garand</option>
+              <option value="m1911">Colt M1911</option>
+              <option value="m16a1">M16A1</option>
+              <option value="m4">M4 Carbine</option>
+              <option value="m9">Beretta M9</option>
+              <option value="m17">Sig Sauer M17</option>
               <option value="tattoo_rose_dagger">Tattoo Heritage: Traditional Rose &amp; Dagger</option>
               <option value="tattoo_nautical_compass">Tattoo Heritage: Nautical Star &amp; Compass</option>
               <option value="tattoo_neotrad">Tattoo Heritage: Neo-Trad Filigree</option>
@@ -622,6 +630,66 @@
       <circle cx="-28" cy="0" r="6" fill="#dc2626"/>
       <circle cx="28" cy="0" r="6" fill="#dc2626"/>
     </g>`;
+        case 'flintlock_musket':
+          return `
+    <g id="flintlock-musket">
+      <rect x="-40" y="-4" width="80" height="8" fill="#4b5563" stroke="#1f2937" stroke-width="1"/>
+      <path d="M-35,-8 L-25,0 L-35,8 Z" fill="#78350f"/>
+      <rect x="-30" y="-6" width="15" height="12" fill="#92400e"/>
+      <circle cx="-32" cy="-2" r="2" fill="#1f2937"/>
+    </g>`;
+        case 'flintlock_pistol':
+          return `
+    <g id="flintlock-pistol">
+      <rect x="-25" y="-3" width="40" height="6" fill="#4b5563" stroke="#1f2937"/>
+      <path d="M-20,-6 L-10,0 L-20,6 Z" fill="#78350f"/>
+      <rect x="-18" y="-5" width="10" height="10" fill="#92400e"/>
+    </g>`;
+        case 'm1_garand':
+          return `
+    <g id="m1-garand">
+      <rect x="-45" y="-5" width="90" height="10" fill="#374151" stroke="#111827" stroke-width="1.5"/>
+      <path d="M-40,-8 L-20,0 L-40,8 Z" fill="#78350f"/>
+      <rect x="-35" y="-7" width="20" height="14" fill="#92400e"/>
+      <rect x="20" y="-3" width="15" height="6" fill="#1f2937"/>
+    </g>`;
+        case 'm1911':
+          return `
+    <g id="m1911">
+      <rect x="-15" y="-6" width="30" height="12" fill="#1f2937" stroke="#000" stroke-width="1"/>
+      <rect x="-10" y="-4" width="20" height="8" fill="#374151"/>
+      <path d="M5,-2 L12,0 L5,2 Z" fill="#4b5563"/>
+    </g>`;
+        case 'm16a1':
+          return `
+    <g id="m16a1">
+      <rect x="-50" y="-4" width="100" height="8" fill="#1f2937" stroke="#000" stroke-width="1"/>
+      <path d="M-45,-7 L-25,0 L-45,7 Z" fill="#111827"/>
+      <rect x="-40" y="-6" width="18" height="12" fill="#374151"/>
+      <rect x="25" y="-3" width="20" height="6" fill="#1f2937"/>
+    </g>`;
+        case 'm4':
+          return `
+    <g id="m4">
+      <rect x="-40" y="-4" width="80" height="8" fill="#1f2937" stroke="#000"/>
+      <path d="M-35,-7 L-15,0 L-35,7 Z" fill="#111827"/>
+      <rect x="-30" y="-6" width="15" height="12" fill="#374151"/>
+      <rect x="15" y="-3" width="18" height="6" fill="#1f2937"/>
+    </g>`;
+        case 'm9':
+          return `
+    <g id="m9">
+      <rect x="-12" y="-5" width="28" height="10" fill="#1f2937" stroke="#000"/>
+      <rect x="-8" y="-3" width="18" height="6" fill="#374151"/>
+      <path d="M8,-2 L14,0 L8,2 Z" fill="#4b5563"/>
+    </g>`;
+        case 'm17':
+          return `
+    <g id="m17">
+      <rect x="-14" y="-5" width="32" height="10" fill="#1f2937" stroke="#000"/>
+      <rect x="-10" y="-3" width="20" height="6" fill="#374151"/>
+      <path d="M10,-2 L16,0 L10,2 Z" fill="#4b5563"/>
+    </g>`;
         case 'tattoo_rose_dagger':
           return `
     <g id="trad-rose">
@@ -831,6 +899,78 @@
         <use href="#michael-shield" transform="translate(180,225) scale(1.2)" />
         <use href="#michael-shield" transform="translate(90,315) scale(0.9)" />
         <use href="#michael-shield" transform="translate(270,315) scale(0.9)" />
+      </g>`;
+      } else if (motif === 'flintlock_musket') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#flintlock-musket" transform="translate(90,100) rotate(-15) scale(1.2)" />
+        <use href="#flintlock-musket" transform="translate(270,100) rotate(15) scale(1.2)" />
+        <use href="#flintlock-musket" transform="translate(180,230) scale(1.4)" />
+        <use href="#flintlock-musket" transform="translate(90,320) rotate(-10) scale(1.0)" />
+        <use href="#flintlock-musket" transform="translate(270,320) rotate(10) scale(1.0)" />
+      </g>`;
+      } else if (motif === 'flintlock_pistol') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#flintlock-pistol" transform="translate(100,110) rotate(-20) scale(1.3)" />
+        <use href="#flintlock-pistol" transform="translate(260,110) rotate(20) scale(1.3)" />
+        <use href="#flintlock-pistol" transform="translate(180,240) scale(1.5)" />
+        <use href="#flintlock-pistol" transform="translate(100,330) scale(1.1)" />
+        <use href="#flintlock-pistol" transform="translate(260,330) scale(1.1)" />
+      </g>`;
+      } else if (motif === 'm1_garand') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m1-garand" transform="translate(90,100) rotate(-10) scale(1.1)" />
+        <use href="#m1-garand" transform="translate(270,100) rotate(10) scale(1.1)" />
+        <use href="#m1-garand" transform="translate(180,230) scale(1.3)" />
+        <use href="#m1-garand" transform="translate(90,320) scale(0.95)" />
+        <use href="#m1-garand" transform="translate(270,320) scale(0.95)" />
+      </g>`;
+      } else if (motif === 'm1911') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m1911" transform="translate(100,120) rotate(-25) scale(1.4)" />
+        <use href="#m1911" transform="translate(260,120) rotate(25) scale(1.4)" />
+        <use href="#m1911" transform="translate(180,250) scale(1.6)" />
+        <use href="#m1911" transform="translate(100,340) scale(1.2)" />
+        <use href="#m1911" transform="translate(260,340) scale(1.2)" />
+      </g>`;
+      } else if (motif === 'm16a1') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m16a1" transform="translate(90,100) rotate(-8) scale(1.05)" />
+        <use href="#m16a1" transform="translate(270,100) rotate(8) scale(1.05)" />
+        <use href="#m16a1" transform="translate(180,230) scale(1.25)" />
+        <use href="#m16a1" transform="translate(90,320) scale(0.9)" />
+        <use href="#m16a1" transform="translate(270,320) scale(0.9)" />
+      </g>`;
+      } else if (motif === 'm4') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m4" transform="translate(95,105) rotate(-12) scale(1.15)" />
+        <use href="#m4" transform="translate(265,105) rotate(12) scale(1.15)" />
+        <use href="#m4" transform="translate(180,235) scale(1.35)" />
+        <use href="#m4" transform="translate(95,325) scale(1.0)" />
+        <use href="#m4" transform="translate(265,325) scale(1.0)" />
+      </g>`;
+      } else if (motif === 'm9') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m9" transform="translate(105,125) rotate(-20) scale(1.5)" />
+        <use href="#m9" transform="translate(255,125) rotate(20) scale(1.5)" />
+        <use href="#m9" transform="translate(180,255) scale(1.7)" />
+        <use href="#m9" transform="translate(105,345) scale(1.25)" />
+        <use href="#m9" transform="translate(255,345) scale(1.25)" />
+      </g>`;
+      } else if (motif === 'm17') {
+        patternContent = `
+      <g opacity="${patOpacity}">
+        <use href="#m17" transform="translate(105,125) rotate(-20) scale(1.5)" />
+        <use href="#m17" transform="translate(255,125) rotate(20) scale(1.5)" />
+        <use href="#m17" transform="translate(180,255) scale(1.7)" />
+        <use href="#m17" transform="translate(105,345) scale(1.25)" />
+        <use href="#m17" transform="translate(255,345) scale(1.25)" />
       </g>`;
       } else if (motif === 'tattoo_rose_dagger') {
         patternContent = `
