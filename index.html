@@ -64,6 +64,7 @@
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased h-screen flex flex-col overflow-hidden selection:bg-amber-500 selection:text-slate-950">
 
@@ -102,6 +103,10 @@
       <button id="btn-export-png" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-1.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
         <span>300 DPI PNG</span>
+      </button>
+      <button id="btn-3d-preview" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+        <span>3D Sleeve</span>
       </button>
     </div>
   </header>
@@ -419,6 +424,27 @@
   </main>
 
   <!-- NON-BLOCKING TOAST NOTIFICATION -->
+  <!-- 3D TAPERED CYLINDER PREVIEW OVERLAY -->
+  <div id="pane-3d" class="hidden fixed inset-0 z-40 bg-slate-950 flex flex-col">
+    <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 shrink-0">
+      <h2 class="text-sm font-semibold text-white">3D Tapered Sleeve Preview <span class="text-slate-400 text-xs">(29.0cm top · 20.3cm bottom · 52cm height)</span></h2>
+      <div class="flex items-center gap-2">
+        <button id="btn-update-texture" class="px-3 py-1.5 text-xs rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-medium">Update from Canvas</button>
+        <label class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+          Import Image
+          <input type="file" id="file-import-image" accept="image/*" class="hidden" />
+        </label>
+        <label class="inline-flex items-center gap-1.5 text-xs text-slate-300">
+          <input type="checkbox" id="toggle-seam-3d" checked class="accent-emerald-400" /> Seam
+        </label>
+        <button id="btn-close-3d" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Close</button>
+      </div>
+    </div>
+    <div id="three-container" class="flex-1 relative">
+      <canvas id="three-canvas" class="w-full h-full block"></canvas>
+    </div>
+  </div>
+
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-200 pointer-events-none bg-slate-800 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
     <span id="toast-msg">Action completed</span>
@@ -1942,6 +1968,123 @@
       applyBuilderToEditor();
       fitPreviewToViewport();
     });
+    // ===== 3D TAPERED CYLINDER PREVIEW =====
+    let threeScene, threeCamera, threeRenderer, threeMesh, threeSeam, threeControls;
+    let importedTexture = null;
+    let isDragging = false;
+    let lastMouseX = 0;
+
+    function init3D() {
+      if (threeRenderer) return;
+      const container = document.getElementById('three-container');
+      const canvas = document.getElementById('three-canvas');
+      threeScene = new THREE.Scene();
+      threeScene.background = new THREE.Color(0x0f172a);
+      threeCamera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 1000);
+      threeCamera.position.set(0, 10, 45);
+      threeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      threeRenderer.setPixelRatio(window.devicePixelRatio);
+      threeRenderer.setSize(container.clientWidth, container.clientHeight);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+      threeScene.add(ambient);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+      dir.position.set(10, 20, 10);
+      threeScene.add(dir);
+
+      const rTop = 29.0 / (2 * Math.PI);
+      const rBot = 20.3 / (2 * Math.PI);
+      const height = 52;
+      const geom = new THREE.CylinderGeometry(rTop, rBot, height, 64, 1, true);
+      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+      threeMesh = new THREE.Mesh(geom, mat);
+      threeMesh.rotation.y = Math.PI;
+      threeScene.add(threeMesh);
+
+      // Seam highlight (thin line along height at u=0)
+      const seamPoints = [];
+      for (let i = 0; i <= 32; i++) {
+        const t = i / 32;
+        const r = rBot + (rTop - rBot) * (1 - t);
+        seamPoints.push(new THREE.Vector3(r, height/2 - t*height, 0));
+      }
+      const seamGeom = new THREE.BufferGeometry().setFromPoints(seamPoints);
+      const seamMat = new THREE.LineBasicMaterial({ color: 0x10b981, linewidth: 2 });
+      threeSeam = new THREE.Line(seamGeom, seamMat);
+      threeMesh.add(threeSeam);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isDragging) threeMesh.rotation.y += 0.005;
+        threeRenderer.render(threeScene, threeCamera);
+      }
+      animate();
+
+      canvas.addEventListener('mousedown', e => { isDragging = true; lastMouseX = e.clientX; });
+      window.addEventListener('mouseup', () => isDragging = false);
+      window.addEventListener('mousemove', e => {
+        if (isDragging) {
+          threeMesh.rotation.y += (e.clientX - lastMouseX) * 0.01;
+          lastMouseX = e.clientX;
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!threeRenderer) return;
+        threeCamera.aspect = container.clientWidth / container.clientHeight;
+        threeCamera.updateProjectionMatrix();
+        threeRenderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      updateTextureFromSVG();
+    }
+
+    async function updateTextureFromSVG() {
+      if (!threeMesh) return;
+      try {
+        const cleanSvg = getCleanExportSVG();
+        const blob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+        const canvas = document.createElement('canvas');
+        canvas.width = 2048;
+        canvas.height = Math.round(2048 * 520 / 330);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.needsUpdate = true;
+        threeMesh.material.map = tex;
+        threeMesh.material.needsUpdate = true;
+        importedTexture = null;
+      } catch (e) { console.warn(e); }
+    }
+
+    document.getElementById('btn-3d-preview').addEventListener('click', () => {
+      document.getElementById('pane-3d').classList.remove('hidden');
+      init3D();
+    });
+    document.getElementById('btn-close-3d').addEventListener('click', () => {
+      document.getElementById('pane-3d').classList.add('hidden');
+    });
+    document.getElementById('btn-update-texture').addEventListener('click', updateTextureFromSVG);
+    document.getElementById('file-import-image').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file || !threeMesh) return;
+      const url = URL.createObjectURL(file);
+      const tex = new THREE.TextureLoader().load(url, () => {
+        threeMesh.material.map = tex;
+        threeMesh.material.needsUpdate = true;
+        importedTexture = tex;
+        URL.revokeObjectURL(url);
+      });
+    });
+    document.getElementById('toggle-seam-3d').addEventListener('change', e => {
+      if (threeSeam) threeSeam.visible = e.target.checked;
+    });
+
     window.addEventListener('resize', () => {
       if (window.innerWidth >= 1024) {
         paneEditor.classList.remove('hidden');
