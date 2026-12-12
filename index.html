@@ -80,7 +80,7 @@
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">SVG Sleeve Canvas Studio</h1>
           <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800 text-amber-400 border border-slate-700">
-            v1.1 · 330×520mm · 3900×6150px @ 300DPI
+            v1.2 · 330×520mm · 3900×6150px @ 300DPI
           </span>
         </div>
         <p class="text-[11px] text-slate-400 hidden sm:block">US &amp; BR Master Cut-and-Sew Sublimation Template</p>
@@ -138,6 +138,7 @@
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Repeating Pattern Motif</label>
             <select id="ctrl-motif" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-amber-400">
+              <option value="none" selected>Blank (template lines only)</option>
               <option value="cartridges">Full-Color Cartridge (2A Pattern)</option>
               <option value="templar">Templar Cross Lattice</option>
               <option value="hospitaller">Hospitaller Maltese Grid</option>
@@ -191,7 +192,7 @@
           <div class="grid grid-cols-3 gap-1.5">
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Base</label>
-              <input type="color" id="ctrl-bg-color" value="#121212" class="w-full h-8 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer p-0.5" />
+              <input type="color" id="ctrl-bg-color" value="#ffffff" class="w-full h-8 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer p-0.5" />
             </div>
             <div>
               <label class="block text-[11px] text-slate-400 mb-1">Pattern</label>
@@ -291,7 +292,7 @@
           <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-12 gap-2 pt-0.5">
             <div class="sm:col-span-6">
               <label class="block text-[11px] text-slate-400 mb-1">Outer-Forearm Hero Message (Use | for new line)</label>
-              <input type="text" id="ctrl-text" value="SHALL NOT BE | INFRINGED" placeholder="Enter stacked message..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold tracking-wide focus:outline-none focus:border-amber-400" />
+              <input type="text" id="ctrl-text" value="" placeholder="Enter stacked message..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold tracking-wide focus:outline-none focus:border-amber-400" />
             </div>
             <div class="sm:col-span-6">
               <div class="flex items-center justify-between mb-1">
@@ -920,13 +921,13 @@
      * Builds the complete SVG markup from builder parameters
      */
     function buildMasterSVG({
-      motif = 'cartridges',
-      bgColor = '#121212',
+      motif = 'none',
+      bgColor = '#ffffff',
       patColor = '#38342e',
       accentColor = '#eab308',
       tileScale = 1.0,
       patOpacity = 0.95,
-      heroText = 'SHALL NOT BE | INFRINGED',
+      heroText = '',
       orientation = '0',
       fontFamily = 'Inter, Arial, sans-serif',
       fontSize = 112,
@@ -939,7 +940,9 @@
       const tileSize = Math.round(360 * tileScale);
       let patternContent = '';
 
-      if (motif === 'cartridges') {
+      if (motif === 'none' || motif === 'blank') {
+        patternContent = '';
+      } else if (motif === 'cartridges') {
         patternContent = `
       <g opacity="${patOpacity}">
         <use href="#full-color-cartridge" transform="translate(52,32) rotate(28) scale(1.15)" />
